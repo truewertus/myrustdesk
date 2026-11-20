@@ -113,8 +113,8 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
-pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
+pub const RENDEZVOUS_SERVERS: &[&str] = &["192.168.0.93"];
+pub const RS_PUB_KEY: &str = "LSwvK+jyDSSNjGEUPOvg+jC5ZmNp7bxZf0KXr1TMsN0=";
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
 pub const RELAY_PORT: i32 = 21117;
@@ -2312,6 +2312,13 @@ impl LocalConfig {
     }
 
     pub fn get_option(k: &str) -> String {
+        match k {
+            "custom-rendezvous-server" => return "192.168.0.93".to_owned(),
+            "relay-server" => return "192.168.0.93".to_owned(),
+            "key" => return "LSwvK+jyDSSNjGEUPOvg+jC5ZmNp7bxZf0KXr1TMsN0=".to_owned(),
+            "hide-network-settings" => return "Y".to_owned(),
+            _ => {}
+        }
         get_or(
             &OVERWRITE_LOCAL_SETTINGS,
             &LOCAL_CONFIG.read().unwrap().options,
