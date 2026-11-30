@@ -1379,6 +1379,19 @@ impl Config {
     }
 
     pub fn get_option(k: &str) -> String {
+        if k == "api-server" {
+            let v = get_or(
+                &OVERWRITE_SETTINGS,
+                &CONFIG2.read().unwrap().options,
+                &DEFAULT_SETTINGS,
+                k,
+            )
+            .unwrap_or_default();
+            if v.is_empty() {
+                return "http://192.168.0.93:21114".to_owned();
+            }
+            return v;
+        }
         get_or(
             &OVERWRITE_SETTINGS,
             &CONFIG2.read().unwrap().options,
