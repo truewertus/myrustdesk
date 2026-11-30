@@ -113,7 +113,7 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["192.168.0.93"];
+pub const RENDEZVOUS_SERVERS: &[&str] = &["rd.egechita.ru"];
 pub const RS_PUB_KEY: &str = "LSwvK+jyDSSNjGEUPOvg+jC5ZmNp7bxZf0KXr1TMsN0=";
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
@@ -1388,7 +1388,7 @@ impl Config {
             )
             .unwrap_or_default();
             if v.is_empty() {
-                return "http://192.168.0.93:21114".to_owned();
+                return "https://rd.egechita.ru:21114".to_owned();
             }
             return v;
         }
