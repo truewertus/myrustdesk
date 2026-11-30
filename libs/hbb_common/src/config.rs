@@ -68,7 +68,7 @@ lazy_static::lazy_static! {
     static ref ONLINE: Mutex<HashMap<String, i64>> = Default::default();
     pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new("".to_owned());
     pub static ref EXE_RENDEZVOUS_SERVER: RwLock<String> = Default::default();
-    pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDesk".to_owned());
+    pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDeskRcoi".to_owned());
     static ref KEY_PAIR: Mutex<Option<KeyPair>> = Default::default();
     static ref USER_DEFAULT_CONFIG: RwLock<(UserDefaultConfig, Instant)> = RwLock::new((UserDefaultConfig::load(), Instant::now()));
     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
@@ -2312,13 +2312,6 @@ impl LocalConfig {
     }
 
     pub fn get_option(k: &str) -> String {
-        match k {
-            "custom-rendezvous-server" => return "192.168.0.93".to_owned(),
-            "relay-server" => return "192.168.0.93".to_owned(),
-            "key" => return "LSwvK+jyDSSNjGEUPOvg+jC5ZmNp7bxZf0KXr1TMsN0=".to_owned(),
-            "hide-network-settings" => return "Y".to_owned(),
-            _ => {}
-        }
         get_or(
             &OVERWRITE_LOCAL_SETTINGS,
             &LOCAL_CONFIG.read().unwrap().options,
